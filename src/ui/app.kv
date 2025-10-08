@@ -1,0 +1,58 @@
+<MainScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 10
+        spacing: 10
+
+        Label:
+            text: 'Password Generator'
+            font_size: 24
+            size_hint_y: None
+            height: 50
+
+        TextInput:
+            id: password_input
+            hint_text: 'Generated Password'
+            readonly: True
+            font_size: 18
+            size_hint_y: None
+            height: 50
+
+        Button:
+            text: 'Generate Password'
+            font_size: 18
+            size_hint_y: None
+            height: 50
+            on_press: root.generate_password()
+
+        Label:
+            text: 'Password Length:'
+            font_size: 18
+
+        Slider:
+            id: length_slider
+            min: 8
+            max: 32
+            value: 20
+            step: 1
+            on_value: root.update_length(int(self.value))
+
+        Label:
+            id: length_label
+            text: str(int(length_slider.value))
+            font_size: 18
+
+        CheckBox:
+            id: include_special
+            active: True
+
+        Label:
+            text: 'Include Special Characters'
+            font_size: 18
+
+        Button:
+            text: 'Copy to Clipboard'
+            font_size: 18
+            size_hint_y: None
+            height: 50
+            on_press: root.copy_to_clipboard()
